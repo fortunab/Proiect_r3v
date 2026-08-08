@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Framework for Clinically-Oriented Medical AI</title>
+    <meta name="description" content="Interactive software platform implementing Diogen Babuc's 2026 unified medical AI architecture: AD-ZeroNAS, MedMoE-Histo, BioGater, Aggregate Fields, SeF-MedFusion TNM Staging, DAPHne, and Multi-Model Orchestration.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Header / Navigation Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo-badge">
+                <span class="logo-icon">🩺</span>
+                <div class="logo-text">
+                    <h1>Clinically-Oriented Medical AI</h1>
+                    <span class="logo-sub">Unified System Architecture &bull; West University of Timişoara (2026)</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-center">
+            <nav class="nav-tabs">
+                <button class="nav-btn active" id="tab-orchestrator" onclick="switchTab('orchestrator')">⚡ Multi-Model Pipeline</button>
+                <button class="nav-btn" id="tab-training" onclick="switchTab('training')">🏋️ Model Training Studio</button>
+                <button class="nav-btn" id="tab-biogater" onclick="switchTab('biogater')">🔬 Adaptive Perception</button>
+                <button class="nav-btn" id="tab-spatial" onclick="switchTab('spatial')">🌐 Spatial Field Consensus</button>
+                <button class="nav-btn" id="tab-semantic" onclick="switchTab('semantic')">🏷️ Semantic TNM & DAPHne</button>
+            </nav>
+        </div>
+        <div class="header-right">
+            <div class="system-status-indicator">
+                <span class="status-dot green-pulse"></span>
+                <span class="status-label">Framework Engine Active</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Container -->
+    <main class="app-container">
+
+        <!-- TAB 1: MULTI-MODEL ORCHESTRATION PIPELINE STUDIO -->
+        <section id="view-orchestrator" class="tab-content active">
+            <div class="view-header">
+                <h2>Workflow-Centric Multi-Model Orchestration Studio (Chapter 8)</h2>
+                <p>Sequential 5-Worker Coordination: Classification &rarr; Object Detection &rarr; Segmentation &rarr; DAPHne Audit &rarr; VLM Reasoning via XML Token Propagation.</p>
+            </div>
+
+            <div class="studio-grid">
+                <div class="glass-card control-panel">
+                    <h3>1. Select Case & Settings</h3>
+                    
+                    <div class="form-group">
+                        <label for="domain-select">Medical Imaging Domain:</label>
+                        <select id="domain-select" class="custom-select" onchange="onDomainChange()">
+                            <option value="colorectal">Colorectal Endoscopy (PolypGen / Kvasir-SEG)</option>
+                            <option value="histology" selected>Histopathology WSI Tile (Colorectal 8-Class)</option>
+                            <option value="cervical">Cervical Pap Smear Cytology (SIPaKMeD)</option>
+                            <option value="alzheimer">Brain MRI Disease Staging (AD/MCI)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="case-sample-select">Sample Case Image:</label>
+                        <select id="case-sample-select" class="custom-select" onchange="loadSelectedSample()">
+                        </select>
+                    </div>
+
+                    <div class="toggle-switch-container">
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-selective-exec" checked>
+                            <span class="slider round"></span>
+                        </label>
+                        <div class="toggle-label-text">
+                            <strong>Token-Guided Selective Execution</strong>
+                            <span class="sub-text">Skip expensive stages when confidence is low or no detection box (Saves ~35% GPU load / 150ms)</span>
+                        </div>
+                    </div>
+
+                    <div class="toggle-switch-container warning-border">
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-adversarial-attack">
+                            <span class="slider round danger"></span>
+                        </label>
+                        <div class="toggle-label-text">
+                            <strong class="text-danger">Simulate Adversarial Attack (FGSM/PGD)</strong>
+                            <span class="sub-text">Test DAPHne Zero-Shot Threat Detection Layer</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary full-width glowing-btn" onclick="executeFullPipeline()">
+                        <span>🚀 Run 5-Worker Pipeline</span>
+                    </button>
+                </div>
+
+                <div class="glass-card perception-panel">
+                    <div class="panel-top-bar">
+                        <h3>2. Multi-Model Perception Canvas</h3>
+                        <div class="canvas-badges">
+                            <span class="badge badge-yolo">YOLOv8 Detection</span>
+                            <span class="badge badge-sam">SAM2.1+LoRA Mask</span>
+                        </div>
+                    </div>
+                    
+                    <div class="canvas-wrapper">
+                        <canvas id="perception-canvas" width="400" height="400"></canvas>
+                        <div id="canvas-overlay-text" class="canvas-overlay">Loaded Sample</div>
+                    </div>
+
+                    <div class="metrics-strip">
+                        <div class="metric-box">
+                            <span class="metric-val" id="metric-latency">420 ms</span>
+                            <span class="metric-lbl">Execution Latency</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" id="metric-gpu">100 %</span>
+                            <span class="metric-lbl">Peak GPU Load</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" id="metric-daphne">0.24</span>
+                            <span class="metric-lbl">DAPHne Risk Score</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card output-panel">
+                    <h3>3. Structured Token Propagation & VLM Synthesis</h3>
+
+                    <div class="token-stream-container">
+                        <label>Propagated XML Token Stream $T(x)$:</label>
+                        <div id="token-stream-box" class="code-box">
+                            <span class="token-chip">&lt;CLS:waiting_for_execution&gt;</span>
+                        </div>
+                    </div>
+
+                    <div class="vlm-report-container">
+                        <label>VLM Natural Language Diagnostic Report $y = f_{vlm}(x, \{T(x), O(x)\})$:</label>
+                        <div id="vlm-report-box" class="report-box">
+                            Click <strong>Run 5-Worker Pipeline</strong> to execute workflow-centric orchestration...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW TAB: MODEL TRAINING STUDIO -->
+        <section id="view-training" class="tab-content">
+            <div class="view-header">
+                <h2>Model Training & Fine-Tuning Studio</h2>
+                <p>Select any model architecture from the unified framework to initiate interactive training, monitor real-time loss curves, and export optimized weights.</p>
+            </div>
+
+            <div class="training-grid">
+                <!-- Training Hyperparameters & Model Selection Form -->
+                <div class="glass-card training-control-card">
+                    <h3>1. Select Model & Hyperparameters</h3>
+
+                    <div class="form-group">
+                        <label for="train-model-select">Target Model Architecture:</label>
+                        <select id="train-model-select" class="custom-select" onchange="onTrainModelChange()">
+                            <option value="biogater" selected>HistoDyn::BioGater (Dynamic Interpretable Cheap Ops)</option>
+                            <option value="medmoe">MedMoE-Histo (Sparse Mixture-of-Experts + Pruning)</option>
+                            <option value="ad_zeronas">AD-ZeroNAS (Activation Diversity Architecture Search)</option>
+                            <option value="voidhistmixer">VoidHistMixer (Cognitive Preprocessing & Token Mixer)</option>
+                            <option value="daphne">DAPHne Adversarial Detector (Threshold Calibration)</option>
+                            <option value="vae_gan">VAE-GAN Hybrid (Generative Latent Generator)</option>
+                            <option value="sam2_lora">SAM2.1+LoRA Adapter (Segmentation Fine-Tuning)</option>
+                            <option value="qwen_vlm">Qwen3.5-0.8B-LoRA (Vision-Language Clinical Reasoner)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="train-dataset-select">Training Dataset:</label>
+                        <select id="train-dataset-select" class="custom-select">
+                            <option value="colorectal">Colorectal Histology (5,000 Tiles, 8 Classes)</option>
+                            <option value="polypgen">PolypGen Multi-Center Colonoscopy</option>
+                            <option value="cervical">Cervical Cytology (SIPaKMeD / Herlev)</option>
+                            <option value="alzheimer">Brain MRI Disease Staging (AD/MCI)</option>
+                            <option value="medical_vqa">Medical VQA Clinical Reporting Dataset</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="train-epochs-slider">
+                            <strong>Total Training Epochs:</strong>
+                            <span id="train-epochs-val">20 Epochs</span>
+                        </label>
+                        <input type="range" id="train-epochs-slider" min="5" max="100" step="5" value="20" class="custom-range" oninput="document.getElementById('train-epochs-val').textContent = this.value + ' Epochs'">
+                    </div>
+
+                    <div class="form-row-2col">
+                        <div class="form-group">
+                            <label for="train-lr-select">Learning Rate:</label>
+                            <select id="train-lr-select" class="custom-select">
+                                <option value="0.0001" selected>1e-4 (0.0001)</option>
+                                <option value="0.0005">5e-4 (0.0005)</option>
+                                <option value="0.001">1e-3 (0.0010)</option>
+                                <option value="0.00005">5e-5 (0.00005)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="train-batch-select">Batch Size:</label>
+                            <select id="train-batch-select" class="custom-select">
+                                <option value="16" selected>16 Samples</option>
+                                <option value="32">32 Samples</option>
+                                <option value="64">64 Samples</option>
+                                <option value="8">8 Samples</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2col">
+                        <div class="form-group">
+                            <label for="train-opt-select">Optimizer:</label>
+                            <select id="train-opt-select" class="custom-select">
+                                <option value="adamw" selected>AdamW (Weight Decay=1e-4)</option>
+                                <option value="adam">Adam Standard</option>
+                                <option value="sgd">SGD + Momentum (0.9)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="train-ema-select">EMA Weighting:</label>
+                            <select id="train-ema-select" class="custom-select">
+                                <option value="true" selected>EMA Active (\mu=0.999)</option>
+                                <option value="false">Disabled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary full-width glowing-btn mt-10" id="btn-start-training" onclick="startModelTraining()">
+                        <span>🔥 Start Interactive Training Run</span>
+                    </button>
+                </div>
+
+                <!-- Real-Time Training Chart & Dashboard -->
+                <div class="glass-card training-chart-card">
+                    <div class="panel-top-bar">
+                        <h3>2. Live Loss & Accuracy Training Dynamics</h3>
+                        <div class="training-status-pill" id="train-status-pill">
+                            <span class="status-dot yellow"></span>
+                            <span id="train-status-text">Ready to Train</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-wrapper">
+                        <canvas id="training-canvas" width="560" height="240"></canvas>
+                    </div>
+
+                    <div class="metrics-strip mt-16">
+                        <div class="metric-box">
+                            <span class="metric-val" id="train-metric-loss">2.450</span>
+                            <span class="metric-lbl">Current Loss</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" id="train-metric-acc">45.0 %</span>
+                            <span class="metric-lbl">Validation Accuracy</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" id="train-metric-ece">0.150</span>
+                            <span class="metric-lbl">ECE Calibration Error</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" id="train-metric-params">100 %</span>
+                            <span class="metric-lbl">Active Parameters</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-Time Epoch Terminal Log Console -->
+                <div class="glass-card training-log-card">
+                    <h3>3. Live Terminal Epoch Logs</h3>
+                    <div id="train-log-console" class="terminal-log-box">
+                        [SYSTEM]: Select a model and click 'Start Interactive Training Run' to initiate execution...
+                    </div>
+                    <button class="btn-secondary full-width mt-10" onclick="exportTrainedArtifacts()">
+                        <span>💾 Export Trained Model Weights & Metadata</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ADAPTIVE PERCEPTION & SOTA BASELINES -->
+        <section id="view-biogater" class="tab-content">
+            <div class="view-header">
+                <h2>Lightweight & Adaptive Perception Framework</h2>
+                <p>AD-ZeroNAS (ADFS), MedMoE-Histo (Top-$k$ Routing & Pruning), BioGater Cheap Operations, and Exact Thesis SOTA Paper Baselines.</p>
+            </div>
+
+            <div class="biogater-grid">
+                <div class="glass-card biogater-controls">
+                    <h3>BioGater Cheap Operations Bank</h3>
+                    <p class="sub-desc">Toggle domain-aligned transformations emulating expert pathologist visual heuristics:</p>
+
+                    <div class="op-toggle-list">
+                        <div class="op-item">
+                            <input type="checkbox" id="op-std_norm" checked onchange="updateBioGaterPreview()">
+                            <label for="op-std_norm">
+                                <strong>Stain Normalizer (std_norm)</strong>
+                                <span>Standardizes intensity & chromatic distributions across labs</span>
+                            </label>
+                            <span class="op-weight-badge" id="weight-std_norm">w=0.34</span>
+                        </div>
+
+                        <div class="op-item">
+                            <input type="checkbox" id="op-scale_large" checked onchange="updateBioGaterPreview()">
+                            <label for="op-scale_large">
+                                <strong>Contrast Amplifier (scale_large)</strong>
+                                <span>Boosts dynamic range to highlight nuclear atypia</span>
+                            </label>
+                            <span class="op-weight-badge" id="weight-scale_large">w=0.27</span>
+                        </div>
+
+                        <div class="op-item">
+                            <input type="checkbox" id="op-sign" checked onchange="updateBioGaterPreview()">
+                            <label for="op-sign">
+                                <strong>Edge Polarity Detector (sign)</strong>
+                                <span>Extracts directionality for glandular border contours</span>
+                            </label>
+                            <span class="op-weight-badge" id="weight-sign">w=0.23</span>
+                        </div>
+
+                        <div class="op-item">
+                            <input type="checkbox" id="op-binarize" onchange="updateBioGaterPreview()">
+                            <label for="op-binarize">
+                                <strong>Morphological Discretizer (binarize)</strong>
+                                <span>Thresholds continuous intensities into discrete cellular maps</span>
+                            </label>
+                            <span class="op-weight-badge" id="weight-binarize">w=0.08</span>
+                        </div>
+                    </div>
+
+                    <div class="gads-score-card">
+                        <div class="gads-title">Gated Activation Diversity Score (GADS)</div>
+                        <div class="gads-val" id="gads-score-val">3.22</div>
+                        <div class="gads-sub">High operational entropy indicating optimal specialization & generalization balance (Table 9.9).</div>
+                    </div>
+                </div>
+
+                <div class="glass-card biogater-visualizer">
+                    <h3>Visual Filter Transformation Preview</h3>
+                    <div class="patch-compare-container">
+                        <div class="patch-box">
+                            <span>Raw Input Tile</span>
+                            <canvas id="canvas-raw-patch" width="180" height="180"></canvas>
+                        </div>
+                        <div class="arrow-divider">&rarr;</div>
+                        <div class="patch-box">
+                            <span>Gated Output Feature Map</span>
+                            <canvas id="canvas-gated-patch" width="180" height="180"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card sota-explorer-card mt-24">
+                <div class="sota-header-bar">
+                    <h3>📊 Chapter 5 & 9 Thesis Baseline SOTA Benchmark Results</h3>
+                    <div class="sota-select-group">
+                        <label for="sota-table-select">Select Benchmark Table from Thesis Report:</label>
+                        <select id="sota-table-select" class="custom-select sota-select" onchange="renderSotaTable()">
+                            <option value="t9_1">Table 9.1: MedMoE-Histo vs. EfficientNet Baseline</option>
+                            <option value="t9_2">Table 9.2: Sparse Top-4 Execution & Expert Pruning</option>
+                            <option value="t9_3">Table 9.3: MedMoE-Histo vs. Vision Transformers (ViT-Small, Swin-Tiny)</option>
+                            <option value="t9_4">Table 9.4: System-Level Efficiency (Active Params % & Comm Volume %)</option>
+                            <option value="t9_5">Table 9.5: MedMoE-Histo vs. Foundation / VLM Encoders (CLIP, BLIP-2, DINOv2)</option>
+                            <option value="t9_6" selected>Table 9.6: BioGater vs. ResNet-18 & ConvMixer (Colorectal Histology)</option>
+                            <option value="t9_7">Table 9.7: BioGater vs. ResNet-18 & ConvMixer (PolypGen Colonoscopy)</option>
+                            <option value="t9_8">Table 9.8: BioGater vs. ResNet-18 & ConvMixer (Cervical Pap Smear Cytology)</option>
+                            <option value="t9_9">Table 9.9: GADS Diversity Score Ranking Across Models</option>
+                            <option value="fig9_7">Figure 9.7: BioGater Component Ablation Study</option>
+                            <option value="t9_10">Table 9.10: VoidHistMixer vs. Machine Learning Architectural Families</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="sota-table-wrapper" id="sota-table-display">
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SPATIAL FIELD CONSENSUS SIMULATOR -->
+        <section id="view-spatial" class="tab-content">
+            <div class="view-header">
+                <h2>Spatial Intelligence: Aggregate Computational Fields (Chapter 6)</h2>
+                <p>Base local evidence &rarr; Comet neighbor exchange calculus &rarr; Infero stable consensus field equilibrium.</p>
+            </div>
+
+            <div class="spatial-grid">
+                <div class="glass-card spatial-controls">
+                    <h3>Field Consensus Simulation Controls</h3>
+                    <p class="sub-desc">Simulates topological consensus across a 5x5 Whole-Slide Image (WSI) tile grid:</p>
+
+                    <button class="btn-secondary full-width mb-10" onclick="initSpatialGrid()">🎲 Randomize Base Evidence</button>
+                    <button class="btn-primary full-width glowing-btn mb-10" onclick="stepSpatialExchange()">▶ Step Comet Neighbor Exchange</button>
+                    <button class="btn-accent full-width" onclick="runInferoEquilibrium()">⚡ Converge to Infero Equilibrium</button>
+
+                    <div class="spatial-stats-card">
+                        <div class="stat-row">
+                            <span>Exchange Iteration:</span>
+                            <strong id="spatial-iter">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Uncertainty Reduction ($\Delta UR$):</span>
+                            <strong id="spatial-ur">0.0%</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Spatial Coherence ($SC$):</span>
+                            <strong id="spatial-sc">0.52</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card spatial-grid-view">
+                    <h3>5x5 WSI Patch Grid Topology Map</h3>
+                    <div id="wsi-grid-container" class="wsi-grid-5x5">
+                    </div>
+                    <div class="legend-bar">
+                        <span class="leg-item"><span class="leg-box low"></span> Low Evidence (0.0)</span>
+                        <span class="leg-item"><span class="leg-box med"></span> Medium (0.5)</span>
+                        <span class="leg-item"><span class="leg-box high"></span> High Malignancy Evidence (1.0)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: SEMANTIC TNM & DAPHNE THREAT AUDIT -->
+        <section id="view-semantic" class="tab-content">
+            <div class="view-header">
+                <h2>Semantic Integration & System Monitoring (Chapter 7)</h2>
+                <p>SeF-MedFusion-Uproot Ontological TNM Staging Mapping & DAPHne Zero-Shot Adversarial Detection.</p>
+            </div>
+
+            <div class="semantic-grid">
+                <div class="glass-card tnm-card">
+                    <h3>SeF-MedFusion Ontological Staging</h3>
+                    <div class="tnm-headline-banner" id="tnm-banner">
+                        T1b N0 M0
+                    </div>
+
+                    <div class="tnm-details-list">
+                        <div class="tnm-item">
+                            <span class="tnm-tag">T (Primary Tumor):</span>
+                            <span id="tnm-t-desc">Localized lesion confined to submucosa</span>
+                        </div>
+                        <div class="tnm-item">
+                            <span class="tnm-tag">N (Regional Nodes):</span>
+                            <span id="tnm-n-desc">No regional lymph node metastasis detected</span>
+                        </div>
+                        <div class="tnm-item">
+                            <span class="tnm-tag">M (Distant Metastasis):</span>
+                            <span id="tnm-m-desc">No distant metastasis present</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card daphne-card">
+                    <h3>DAPHne Zero-Shot Adversarial Threat Detector</h3>
+                    <p class="sub-desc">Gradient sensitivity $\tilde{g}(x)$ + Confidence degradation $c(x)$ formula ($S(x) = \alpha \tilde{g}(x) + (1-\alpha)(1-c(x))$):</p>
+
+                    <div class="gauge-container">
+                        <div class="gauge-bar-outer">
+                            <div id="daphne-gauge-inner" class="gauge-bar-inner" style="width: 24%;"></div>
+                        </div>
+                        <div class="gauge-labels">
+                            <span>0.0 (Clean)</span>
+                            <span id="daphne-score-num">S(x) = 0.24</span>
+                            <span>1.0 (Attacked)</span>
+                        </div>
+                    </div>
+
+                    <div class="audit-status-badge green" id="daphne-status-badge">
+                        ✅ Threat Level: CLEAN / LOW RISK (S &le; &tau;=0.45)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Unified Framework for Clinically-Oriented Medical AI &bull; Based on PhD Scientific Report by Drd. Diogen Babuc (2026)</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
