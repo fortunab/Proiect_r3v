@@ -408,11 +408,11 @@ python -m http.server 8080 --directory web_app
 ```
 
 **Dashboard Tabs:**
-- `⚡ Multi-Model Pipeline` — Run the 5-worker orchestration pipeline interactively
-- `🏋️ Model Training Studio` — Select any model, configure hyperparameters, watch live training charts
-- `🔬 Adaptive Perception` — BioGater filter inspector + SOTA benchmark tables
-- `🌐 Spatial Field Consensus` — Animated 5×5 WSI grid consensus simulation
-- `🏷️ Semantic TNM & DAPHne` — TNM staging display and adversarial risk gauge
+- `Multi-Model Pipeline` — Run the 5-worker orchestration pipeline interactively
+- `Model Training Studio` — Select any model, configure hyperparameters, watch live training charts
+- `Adaptive Perception` — BioGater filter inspector + SOTA benchmark tables
+- `Spatial Field Consensus` — Animated 5×5 WSI grid consensus simulation
+- `Semantic TNM & DAPHne` — TNM staging display and adversarial risk gauge
 
 ---
 
